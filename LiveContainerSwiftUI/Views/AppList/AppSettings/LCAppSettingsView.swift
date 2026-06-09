@@ -340,12 +340,15 @@ struct LCAppSettingsView: View {
                 Text("lc.appSettings.hideLiveContainerDesc".loc)
             }
             
-            Section {
-                Toggle(isOn: $model.uiSpoofSDKVersion) {
-                    Text("lc.appSettings.spoofSDKVersion".loc)
+            // Spoof SDK Version does not work on iOS 27 and newer, so hide the toggle there.
+            if #unavailable(iOS 27.0) {
+                Section {
+                    Toggle(isOn: $model.uiSpoofSDKVersion) {
+                        Text("lc.appSettings.spoofSDKVersion".loc)
+                    }
+                } footer: {
+                    Text("lc.appSettings.fspoofSDKVersionDesc".loc)
                 }
-            } footer: {
-                Text("lc.appSettings.fspoofSDKVersionDesc".loc)
             }
 
             

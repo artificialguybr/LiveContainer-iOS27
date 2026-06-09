@@ -177,7 +177,15 @@ class LCAppModel: ObservableObject, Hashable {
         self.uiDontLoadTweakLoader = appInfo.dontLoadTweakLoader
         self.uiDontSign = appInfo.dontSign
         self.jitLaunchScriptJs = appInfo.jitLaunchScriptJs
-        self.uiSpoofSDKVersion = appInfo.spoofSDKVersion
+        // Spoof SDK Version doesn't work on iOS 27 and newer; force it off so it's
+        // disabled by default there. didSet does not fire during init, so write
+        // appInfo directly in addition to the UI mirror.
+        if #available(iOS 27.0, *) {
+            appInfo.spoofSDKVersion = false
+            self.uiSpoofSDKVersion = false
+        } else {
+            self.uiSpoofSDKVersion = appInfo.spoofSDKVersion
+        }
         self.uiRemark = appInfo.remark ?? ""
 #if is32BitSupported
         self.uiIs32bit = appInfo.is32bit
